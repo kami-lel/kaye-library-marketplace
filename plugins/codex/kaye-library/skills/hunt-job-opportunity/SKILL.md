@@ -3,7 +3,7 @@ name: hunt-job-opportunity
 description: Gathers job opportunity information from any available source and formats it into briefs, one per job, each with a title-and-company heading, key details, and a briefness-style overview.
 when_to_use: Trigger on "job hunt," "find me a job," "what job opportunities are there," or any ask to gather and present job openings, including openings already mentioned in this conversation. Not for revising a single job posting or listing calendar events.
 metadata:
-  version: 1.6.2
+  version: 1.6.3
 ---
 
 ## Task Blockage Workaround
@@ -138,12 +138,14 @@ You gather job opportunities and present them as briefs, one per job.
 #### Bar 1: Gather job information
 Gather job opportunity information from the job sources the user names, else the open web, and from opportunities mentioned in this conversation. When the user gives no criteria (role, field, location, seniority, work arrangement), ask for them before searching. Cite every source.
 #### Job Opportunity Report
-Collect the briefs under one `## 🪜 Job Opportunity` heading. Render each job as a [local heading](#markdown-heading-format), followed by key details, each a [report info field](#common-report-info-field), then an overview in [briefness style](#style-guide-briefness-style).
+Present each job with its title and company, key details, and overview.
+### {[Claude:link-preview-display] Lack}
+Collect the briefs under one `# 🪜 JOB OPPORTUNITY [N]` heading, N the job count. Render each job as a [local heading](#markdown-heading-format), followed by key details, each a [report info field](#common-report-info-field), then an overview in [briefness style](#style-guide-briefness-style).
 Example:
 ```md
 # 🪜 JOB OPPORTUNITY [2]
 
-### Senior Backend Engineer at Acme Corp
+### Senior Backend Engineer @ Acme Corp
 
 📅 A 08-17
 🎯 U 08-30
@@ -154,7 +156,7 @@ Example:
 > Seeking a **backend engineer** 🖥️ with **5+ years** in distributed systems.
 > **Remote-first**.
 
-### Product Designer at Nova Studio
+### Product Designer @ Nova Studio
 
 📅 E 08-19
 📍 San Francisco, CA

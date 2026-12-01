@@ -3,7 +3,7 @@ name: good-week
 description: Runs the user's weekly look ahead, events and job opportunities alike, closing with a single report.
 when_to_use: Trigger on "good week," a weekly or start-of-week check-in request, or an ask for what is coming up this week.
 metadata:
-  version: 1.6.2
+  version: 1.6.3
 ---
 
 ## Good Week
@@ -19,22 +19,19 @@ When both Bar 1 and Bar 2 meet a [task blockage](#task-blockage-workaround), pro
 2. then unblock all of Bar 1's tasks
 3. then unblock all of Bar 2's tasks
 #### Good Week Reporting
-One Markdown document: the event briefs entire, ordered by date, soonest first, job opportunities following, each with its sources cited.
-Example, abridged: only the heading structure is shown; `...` replaces each entry's key details and overview.
+One report, in this order: event briefs by date, soonest first, then job opportunities. Write each part strictly in the exact format of its report: [event brief format](#event-brief-format), [Job Opportunity Report](#job-opportunity-report).
+With display tools, keep each part's alternation of message text and tool calls, per that part's Usage; the report title & each `----` are message text before the next heading.
+Example:
 ```md
 # 🗓️ Good Week Report
 
-# 📡 EVENT RADAR [4]
-
-### Rooftop Mixer This Saturday
+# 📡 EVENT RADAR [N]
 
 ...
 
 ----
 
-# 🪜 JOB OPPORTUNITY [1]
-
-### Backend Engineer at Acme Corp
+# 🪜 JOB OPPORTUNITY [N]
 
 ...
 ```

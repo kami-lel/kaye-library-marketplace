@@ -3,7 +3,7 @@ name: scan-event-radar-weekly
 description: Scans the event radar across the coming week and formats what it finds into one weekly brief.
 when_to_use: Use for raw event lists needing parse & format.
 metadata:
-  version: 1.6.2
+  version: 1.6.3
 ---
 
 ## Task Blockage Workaround
@@ -134,7 +134,7 @@ Gather all events of the coming 7 days from the user's event sources: a calendar
 ### Bar 2: Present in the format
 Parse the gathered events into [event brief format](#event-brief-format).
 ### event brief format
-Collect the briefs under one `## 📡 Event Radar` heading. Render each event as **Event Heading** + **Key Details** + **Event Overview**:
+Collect the briefs under one `# 📡 EVENT RADAR [N]` heading, N the event count. Render each event as **Event Heading** + **Key Details** + **Event Overview**:
 - **Event Heading**: circled letter per [Alphabetical Sequence Numbering](#alphabetical-sequence-numbering), then the event's name exactly as given, rendered as a [local heading](#markdown-heading-format)
 - **Key Details**: one report info field per fact, in this order, each optional, appearing only if the event has that info
   1. date/time, per [Date Time Field](#date-time-field)

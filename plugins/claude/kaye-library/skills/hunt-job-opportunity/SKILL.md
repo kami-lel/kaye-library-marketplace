@@ -3,7 +3,7 @@ name: hunt-job-opportunity
 description: Gathers job opportunity information from any available source and formats it into briefs, one per job, each with a title-and-company heading, key details, and a briefness-style overview.
 when_to_use: Trigger on "job hunt," "find me a job," "what job opportunities are there," or any ask to gather and present job openings, including openings already mentioned in this conversation. Not for revising a single job posting or listing calendar events.
 metadata:
-  version: 1.6.2
+  version: 1.6.3
 ---
 
 ## Task Blockage Workaround
@@ -138,29 +138,37 @@ You gather job opportunities and present them as briefs, one per job.
 #### Bar 1: Gather job information
 Gather job opportunity information from the job sources the user names, else the open web, and from opportunities mentioned in this conversation. When the user gives no criteria (role, field, location, seniority, work arrangement), ask for them before searching. Cite every source.
 #### Job Opportunity Report
-Collect the briefs under one `## 🪜 Job Opportunity` heading. Render each job as a [local heading](#markdown-heading-format), followed by key details, each a [report info field](#common-report-info-field), then an overview in [briefness style](#style-guide-briefness-style).
-Example:
+Present each job with its title and company, key details, and overview.
+### {[Claude:link-preview-display] Usage}
+Alternate message text and the tool call:
+1. message text: the `# 🪜 JOB OPPORTUNITY [N]` heading
+2. `link_preview_display_v0`: up to 6 cards, 1 per job
+3. message text: 1 line naming the omitted jobs and any job without an apply URL
+**Example**
+Jobs ordered by deadline, the one without a deadline last; the `md` block message text, the `json` block the input of a `link_preview_display_v0` call, never message text:
 ```md
 # 🪜 JOB OPPORTUNITY [2]
-
-### Senior Backend Engineer at Acme Corp
-
-📅 A 08-17
-🎯 U 08-30
-📍 Remote
-🔗 [Job Posting](https://example.com/jobs/123)
-📮 LinkedIn
-
-> Seeking a **backend engineer** 🖥️ with **5+ years** in distributed systems.
-> **Remote-first**.
-
-### Product Designer at Nova Studio
-
-📅 E 08-19
-📍 San Francisco, CA
-🔗 [Job Posting](https://example.com/jobs/456)
-📮 LinkedIn
-
-> Seeking a **product designer** 🎨 to lead the **mobile redesign**.
-> Portfolio required, **on-site** 3 days a week.
 ```
+→ call `link_preview_display_v0`:
+```json
+{
+  "links": [
+    {
+      "url": "https://example.com/jobs/123",
+      "title": "ⓐ Senior Backend Engineer @ Acme Corp",
+      "domain": "example.com",
+      "snippet": "📍 🌐Remote | 📅 A 08-17 | 🎯 U 08-30 | 📮 LinkedIn | Seeking backend engineer, 5+ yrs distributed systems, remote-first"
+    },
+    {
+      "url": "https://example.com/jobs/456",
+      "title": "ⓑ Product Designer @ Nova Studio",
+      "domain": "example.com",
+      "snippet": "📍 San Francisco, CA | 📅 E 08-19 | 📮 LinkedIn | Seeking product designer, lead mobile redesign, portfolio required, on-site 3 days/wk"
+    }
+  ]
+}
+```
+#### {avoid}
+- the cards' JSON written into a message instead of passed as the tool's input
+- every heading written first and every tool call after, or the reverse
+- a heading dropped because a tool call follows it

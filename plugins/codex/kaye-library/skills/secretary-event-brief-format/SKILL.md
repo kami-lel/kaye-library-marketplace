@@ -3,7 +3,7 @@ name: secretary-event-brief-format
 description: 'Formats a set of events into `## 📡 Event Radar` briefs: an Event Heading, emoji-prefixed Key Details, and a briefness-style Event Overview per event.'
 when_to_use: Trigger whenever a set of events needs presenting as formatted briefs. Not for gathering or filtering events themselves.
 metadata:
-  version: 1.6.2
+  version: 1.6.3
 ---
 
 ## Style Guide Briefness Style
@@ -93,7 +93,7 @@ The **Ticket Field** is one type of report info field: it carries a price, or ma
 🎟️ 🆓Free [📩RSVP](https://example.com/events/456/rsvp)
 ```
 ### event brief format
-Collect the briefs under one `## 📡 Event Radar` heading. Render each event as **Event Heading** + **Key Details** + **Event Overview**:
+Collect the briefs under one `# 📡 EVENT RADAR [N]` heading, N the event count. Render each event as **Event Heading** + **Key Details** + **Event Overview**:
 - **Event Heading**: circled letter per [Alphabetical Sequence Numbering](#alphabetical-sequence-numbering), then the event's name exactly as given, rendered as a [local heading](#markdown-heading-format)
 - **Key Details**: one report info field per fact, in this order, each optional, appearing only if the event has that info
   1. date/time, per [Date Time Field](#date-time-field)

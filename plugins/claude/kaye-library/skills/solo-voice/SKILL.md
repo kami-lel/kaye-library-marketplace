@@ -3,7 +3,7 @@ name: solo-voice
 description: 'Runs 1 instrumental Voice of a Suite whole, agent only, as a subagent or in its own session: its Movements in order on its instrumental branch, 1 commit each, then 1 report to the main session'
 when_to_use: When dispatched to run an instrumental Voice (🎻 Violin, 🎺 Trumpet, ~) of a Suite, by a subagent prompt or in a session that names the Plan file and the Voice. Not for the Main Voice (`play-suite`) or drafting Plans (`plan-for-suite`)
 metadata:
-  version: 1.6.2
+  version: 1.6.3
 ---
 
 ## Movement, Voice, and Suite

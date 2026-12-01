@@ -3,7 +3,7 @@ name: plan-for-suite
 description: Splits oversized task into ordered, numbered Movements, then runs them under review — survey repository, write Plan file, hold for approval, execute 1 Movement per turn
 when_to_use: 'On large, multi-file, multi-concern work wanted reviewable, not 1 pass. Triggers: plan this, break into Movements, go step by step. Start before any edit, so survey precedes Plan, Plan precedes 1st change. Not for 1-turn tasks'
 metadata:
-  version: 1.6.2
+  version: 1.6.3
 ---
 
 ## Files & Folders
@@ -422,7 +422,15 @@ Except when the entire Plan is completed — then end with a 1-line Turn Progres
 Invoke the skill chosen for this run — `cascade-all-movements` or `halt-each-movement` — via `Skill` tool.
 When halting for [Plan for Suite: Rework](#plan-for-suite-rework), invoke `rework-plan-for-suite` via `Skill` tool.
 #### {[Claude:Agent~] Usage}
-Start a subagent-mode Voice with 1 `Agent` call in the background, its prompt naming the Plan file and the Voice, and carrying nothing else.
+Start a subagent-mode Voice with 1 `Agent` call, its fields set as follows:
+- `subagent_type`: `general-purpose`
+- `description`: the Voice's emoji, then `Solo Voice`, eg `🎻 Solo Voice`
+- `prompt`: 1 line naming the Plan file by absolute path and the Voice, eg `Run the 🎻 Violin Voice of /abs/path/plan-file.md`
+- `run_in_background`: `true`
+- `model` and `effort`: the lowest pair that meets every End State of the Voice's Movements, eg `haiku` and `low` for spelled-out edits, `sonnet` and `medium` for ordinary coding, `opus` and `high` for design calls or a subtle bug
+Between 2 values, take the lower.
+##### {avoid}
+Setting `isolation`; choosing `fork`; putting anything in `prompt` beyond the Plan file and the Voice; asking the user for `model` or `effort`; `fable` model; `xhigh` or `max` effort unless the user asks.
 #### {[Claude:AskUserQuestion] Usage}
 use `AskUserQuestion` tool to confirm each step or the End State of a user Movement, carrying likely replies as options
 #### {[Claude:PushNotification] Usage}

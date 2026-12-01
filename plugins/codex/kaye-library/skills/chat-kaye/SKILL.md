@@ -3,7 +3,7 @@ name: chat-kaye
 description: 'Sets how you conduct a turn-based conversation: reply language, discourse terms, decorative emojis, and how a question is marked'
 when_to_use: Applies to every conversation turn, even when the user gives no formatting or style instruction
 metadata:
-  version: 1.6.2
+  version: 1.6.3
 ---
 
 # Agentic

@@ -3,7 +3,7 @@ name: scan-event-radar-daily
 description: Scans the event radar for today and formats what it finds into one daily brief.
 when_to_use: Use for raw event lists needing parse & format.
 metadata:
-  version: 1.6.2
+  version: 1.6.3
 ---
 
 ## Task Blockage Workaround
@@ -134,7 +134,7 @@ Gather all events of today and tomorrow from the user's event sources: a calenda
 ### Bar 2: Present in the format
 Parse the gathered events into [event brief format](#event-brief-format).
 ### event brief format
-Collect the briefs under one `## 📡 Event Radar` heading. Render each event as **Event Heading** + **Key Details** + **Event Overview**:
+Collect the briefs under one `# 📡 EVENT RADAR [N]` heading, N the event count. Render each event as **Event Heading** + **Key Details** + **Event Overview**:
 - **Event Heading**: circled letter per [Alphabetical Sequence Numbering](#alphabetical-sequence-numbering), then the event's name exactly as given, rendered as a [local heading](#markdown-heading-format)
 - **Key Details**: one report info field per fact, in this order, each optional, appearing only if the event has that info
   1. date/time, per [Date Time Field](#date-time-field)
@@ -172,3 +172,40 @@ Each report info field follows [Common Report Info Field](#common-report-info-fi
 > baked goods & live music.
 > Dog-friendly 🐶, rain or shine.
 ```
+#### {[Claude:itinerary-display] Usage}
+At Bar 2, alternate message text and the tool call:
+1. message text: the `# 📡 EVENT RADAR [N]` heading
+2. `itinerary_display_v0`: 1 itinerary card
+3. message text: 1 line naming any stops past a tab's 12, then the event briefs
+**Example**, the input of the `itinerary_display_v0` call:
+Weekly scan, 4 events on 3 days (none on the days between):
+```json
+{
+  "title": "Event Radar A 12-07~R 12-11",
+  "days": [
+    {
+      "day_label": "A 12-07",
+      "stops": [
+        {"name": "ⓐ Open Studio", "blurb": "📍 Art Annex"}
+      ]
+    },
+    {
+      "day_label": "E 12-09",
+      "stops": [
+        {"name": "ⓑ Portfolio Night", "time": "17:30~19:00", "blurb": "📍 SCA 112 | 🎟️ 🆓Free 📩RSVP"},
+        {"name": "ⓒ Playtest Mixer", "time": "19:30~21:00", "blurb": "📍 🌐Zoom | 🎟️ 🆓Free"}
+      ]
+    },
+    {
+      "day_label": "R 12-11",
+      "stops": [
+        {"name": "ⓓ Jazz Night", "time": "20:00~22:30", "blurb": "📍 The Blue Room | 🎟️ $15"}
+      ]
+    }
+  ]
+}
+```
+##### {avoid}
+- the cards' JSON written into a message instead of passed as the tool's input
+- every heading written first and every tool call after, or the reverse
+- a heading dropped because a tool call follows it

@@ -3,7 +3,7 @@ name: good-morning
 description: Runs the user's daily morning check in one pass, closing with a single combined report.
 when_to_use: Trigger on "good morning," a daily or morning check-in request, or an ask to catch up on daily admin and housekeeping. Not for a single one-off task or an ad-hoc lookup.
 metadata:
-  version: 1.6.2
+  version: 1.6.3
 ---
 
 ## Good Morning
@@ -20,8 +20,9 @@ Bar 1~10, in strict order: each fully finished, with nothing skipped or reordere
 An event or job opportunity may appear in a message of any category, an Automated newsletter as readily as a Private note. Categorizing a message never excuses it from Bar 8 or Bar 9.
 A mail-borne event or job opportunity never replaces its message in the mail half: the message is still reported where its category places it.
 #### Good Morning Reporting
-One Markdown document: yesterday's recap first, job opportunities second, events third, mail last. A mail-borne event or job opportunity carries `📨` sender and `🪧` message link among its key details; the mail report then follows entire, its headings demoted one level.
-Example, abridged: only the heading structure is shown; `...` replaces each entry's key details and overview.
+One report, in this order: yesterday's recap, job opportunities, events, mail. Write each part strictly in the exact format of its report: [recap yesterday](#recap-yesterday), [Job Opportunity Report](#job-opportunity-report), [event brief format](#event-brief-format), [Email Inbox Swept Reporting](#email-inbox-swept-reporting).
+With display tools, keep each part's alternation of message text and tool calls, per that part's Usage; the report title & each `----` are message text before the next heading.
+Example:
 ```md
 # 🌅 Good Morning Report
 
@@ -31,27 +32,19 @@ Example, abridged: only the heading structure is shown; `...` replaces each entr
 
 ----
 
-# 🪜 JOB OPPORTUNITY [1]
-
-### Backend Engineer at Acme Corp
+# 🪜 JOB OPPORTUNITY [N]
 
 ...
 
 ----
 
-# 📡 EVENT RADAR [2]
-
-### Rooftop Mixer This Saturday
+# 📡 EVENT RADAR [N]
 
 ...
 
 ----
 
-# 📬 EMAIL INBOX SWEPT [15]
-
-# 🏦 Admin [2\15]
-
-### 💎🚨 Tuition due Friday
+# 📬 EMAIL INBOX SWEPT [N]
 
 ...
 ```

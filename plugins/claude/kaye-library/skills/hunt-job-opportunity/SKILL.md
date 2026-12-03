@@ -3,7 +3,7 @@ name: hunt-job-opportunity
 description: Gathers job opportunity information from any available source and formats it into briefs, one per job, each with a title-and-company heading, key details, and a briefness-style overview.
 when_to_use: Trigger on "job hunt," "find me a job," "what job opportunities are there," or any ask to gather and present job openings, including openings already mentioned in this conversation. Not for revising a single job posting or listing calendar events.
 metadata:
-  version: 1.6.3
+  version: 1.6.4
 ---
 
 ## Task Blockage Workaround
@@ -100,9 +100,25 @@ Each code is one letter, unique per day, because English initials repeat (T and 
 - U:Sunday
 # Secretary
 ## Common Report Format
-Any report is delivered as the turn's own reply, never written out and printed or attached as a separate file.
+Close every report with a [Turn Progress Dispatch](#turn-progress-dispatch):
+- Shape: 1~3 lines, each 1~2 symbol prefixes and a short [Title Case](#letter-case-title-case) summary of where the report leaves the user
+- Place: after the report, never inside it
+- Combined Report: a report that is 1 part of a larger report has no dispatch of its own; the larger report closes with 1
+Example, after a finished Good Morning report:
+```md
+🏁 Good Morning Report Delivered
+```
+### {[Claude:SendUserFile] Usage}
+When `SendUserFile` is available, deliver the report as a Markdown file, not in chat:
+- write the entire report to a `.md` file, strictly in its report format: same headings, order, fields, and emojis, nothing added or dropped
+- send it with `SendUserFile`, `display: "render"`
+- the file holds the Markdown report alone: no display tool call, card, or its JSON
+- chat holds the Turn Progress Dispatch, plus any question the task still needs answered: no report text, no display tool card
+- a display tool Usage (`link_preview_display_v0`, `itinerary_display_v0`) does not apply to a report sent as a file
+- only when the file cannot be sent, report in chat, any display tool Usage then applying
+- a report that is 1 part of a larger report gets no file of its own: the larger report's file holds it
 ### Common Report Info Field
-A **report info field** is a single line that opens with an emoji prefix, followed by the information itself.
+A **report info field** is a single line that opens with an emoji prefix, followed by the information itself. Write 1 field per line, and omit a field that has no information.
 #### Date Time Field
 The **Date Time Field** is one type of report info field: it carries a date per [Date and Time Format](#date-and-time-format).
 ```md
@@ -117,10 +133,11 @@ The **Deadline Field** is one type of report info field: it marks a deadline, du
 🎯 U 08-30 17:00
 ```
 #### Location Field
-The **Location Field** is one type of report info field: it carries a location, address, or venue.
+The **Location Field** is one type of report info field: it carries a location, address, or venue. An online or remote one takes a `🌐` before its name.
 ```md
 📍 The Blue Room, 123 Main St
 📍 🌐Zoom
+📍 🌐Remote
 ```
 #### Link Field
 The **Link Field** is one type of report info field: it carries a link, such as to an info page, home page, or main page.
@@ -138,14 +155,51 @@ You gather job opportunities and present them as briefs, one per job.
 #### Bar 1: Gather job information
 Gather job opportunity information from the job sources the user names, else the open web, and from opportunities mentioned in this conversation. When the user gives no criteria (role, field, location, seniority, work arrangement), ask for them before searching. Cite every source.
 #### Job Opportunity Report
-Present each job with its title and company, key details, and overview.
+Collect the briefs under 1 `# 🪜 JOB OPPORTUNITY [N]` heading, N the job count. Present each job with its title and company, key details, and overview:
+- Heading: a [local heading](#markdown-heading-format) `### Title @ Company`
+- Key Details: 1 [report info field](#common-report-info-field) per fact, in this order, each only when known:
+  1. posting date, per [Date Time Field](#date-time-field)
+  2. application deadline, per [Deadline Field](#deadline-field)
+  3. location, per [Location Field](#location-field)
+  4. posting link, per [Link Field](#link-field)
+  5. source, per [Source Field](#source-field)
+- Overview: a blockquote in [briefness style](#style-guide-briefness-style)
+Example:
+```md
+# 🪜 JOB OPPORTUNITY [2]
+
+### Senior Backend Engineer @ Acme Corp
+
+📅 A 08-17
+🎯 U 08-30
+📍 🌐Remote
+🔗 [Job Posting](https://example.com/jobs/123)
+📮 LinkedIn
+
+> Seeking a **backend engineer** 🖥️ with **5+ years** in distributed systems.
+> **Remote-first**.
+
+### Product Designer @ Nova Studio
+
+📅 E 08-19
+📍 San Francisco, CA
+🔗 [Job Posting](https://example.com/jobs/456)
+📮 LinkedIn
+
+> Seeking a **product designer** 🎨 to lead the **mobile redesign**.
+> Portfolio required, **on-site** 3 days a week.
+```
 ### {[Claude:link-preview-display] Usage}
-Alternate message text and the tool call:
+When the report goes in chat, alternate message text and the tool call:
 1. message text: the `# 🪜 JOB OPPORTUNITY [N]` heading
 2. `link_preview_display_v0`: up to 6 cards, 1 per job
-3. message text: 1 line naming the omitted jobs and any job without an apply URL
-**Example**
-Jobs ordered by deadline, the one without a deadline last; the `md` block message text, the `json` block the input of a `link_preview_display_v0` call, never message text:
+3. message text: 1 line naming the jobs left out: those past 6 and those without an apply URL
+Cards:
+- order by deadline, soonest first, jobs without a deadline last
+- `title`: a circled letter, then `Title @ Company`
+- `url`: the apply URL
+- `snippet`: location, posting date, deadline, source, then the overview, joined by ` | `
+**Example**, the `md` block message text, the `json` block the input of a `link_preview_display_v0` call, never message text:
 ```md
 # 🪜 JOB OPPORTUNITY [2]
 ```

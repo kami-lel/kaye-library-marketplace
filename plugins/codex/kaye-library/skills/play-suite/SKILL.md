@@ -3,7 +3,7 @@ name: play-suite
 description: Plays approved Plan file's Main Voice, 1 Movement per turn — Movement In, work, present with link back, Movement Out. Plan file doubles as saved state, so pause and resume carry across sessions
 when_to_use: On Plan file preface; on instruction to begin, continue, pause, or resume; on any *continue* shorthand. Not for drafting Plans (`plan-for-suite`), reworking them (`rework-plan-for-suite`), or running an instrumental Voice (`solo-voice`)
 metadata:
-  version: 1.6.3
+  version: 1.6.4
 ---
 
 ## Movement, Voice, and Suite

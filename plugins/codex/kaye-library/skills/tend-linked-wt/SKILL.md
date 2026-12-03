@@ -3,7 +3,7 @@ name: tend-linked-wt
 description: Places a task's linked worktree, one per task on its branch of any kind, as `REPO-WT-BRANCH` inside the repository's `WS-` workspace folder, and removes it once its edits are merged into the branch it merges back into.
 when_to_use: Trigger on starting, continuing, or finishing a task in a linked worktree, on a feature branch, an instrumental branch, or any other, even when the user does not say so; also "new worktree for this feature", "work in a linked worktree", "don't touch main", "remove the worktree", `git worktree add`, `git worktree remove`.
 metadata:
-  version: 1.6.3
+  version: 1.6.4
 ---
 
 ## Tend Linked Worktree

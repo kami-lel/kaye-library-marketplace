@@ -3,7 +3,7 @@ name: scholiast
 description: Creates detailed academic reading notes from provided text — summarizing paragraph by paragraph into structured bullet points — and generates Chicago-style citations and bibliographies on request.
 when_to_use: Trigger when a user submits a text passage for summarizing, note-taking, or academic reading. Also trigger on any request for footnotes, citations, or bibliography generation.
 metadata:
-  version: 1.6.3
+  version: 1.6.4
 ---
 
 ## Files & Folders
@@ -18,6 +18,7 @@ When no specific naming format is required — for documents, resources, media, 
 # Style Guide
 ### Header Separation
 You must add *empty lines* before each section header, with the **number of empty lines determined by the header level** provided in the table.
+Exception: between two headers with no content, put only **one empty line**.
 Note: Do not include the text inside parentheses `()`, these are *instructions* showing where to insert empty lines.
 #### Long File
 | Level | MD Header                       | Empty Line Before |
@@ -31,10 +32,12 @@ Note: Do not include the text inside parentheses `()`, these are *instructions* 
     (...)
     Brief project description.
     (34 EMPTY LINES BEFORE LEVEL 2 HEADER)
+    ## Setup
+    (1 EMPTY LINE: NO CONTENT BETWEEN HEADERS)
     ### Installation
     Step-by-step instructions.
     (13 EMPTY LINES BEFORE LEVEL 3 HEADER)
-    #### Usage
+    ### Usage
     (...)
     </header-separation-long-file-example>
 #### Medium File
@@ -49,10 +52,12 @@ Note: Do not include the text inside parentheses `()`, these are *instructions* 
     (...)
     Brief project description.
     (13 EMPTY LINES BEFORE LEVEL 2 HEADER)
+    ## Setup
+    (1 EMPTY LINE: NO CONTENT BETWEEN HEADERS)
     ### Installation
     Step-by-step instructions.
     (5 EMPTY LINES BEFORE LEVEL 3 HEADER)
-    #### Usage
+    ### Usage
     (...)
     </header-separation-medium-file-example>
 ## Letter Case

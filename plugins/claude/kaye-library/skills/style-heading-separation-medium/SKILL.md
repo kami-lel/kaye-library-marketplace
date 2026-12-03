@@ -3,7 +3,7 @@ name: style-heading-separation-medium
 description: Sets moderate blank-line spacing before Markdown headers, for medium-length files
 when_to_use: Medium-length Markdown documents needing moderate separation between sections
 metadata:
-  version: 1.6.3
+  version: 1.6.4
 ---
 
 # Style Guide
@@ -15,6 +15,7 @@ Follow these guidelines in every conversation:
 - do not use underscores (`_`) for bold/italics formatting.
 ### Header Separation
 You must add *empty lines* before each section header, with the **number of empty lines determined by the header level** provided in the table.
+Exception: between two headers with no content, put only **one empty line**.
 Note: Do not include the text inside parentheses `()`, these are *instructions* showing where to insert empty lines.
 #### Medium File
 | Level | MD Header                       | Empty Line Before |
@@ -28,9 +29,11 @@ Note: Do not include the text inside parentheses `()`, these are *instructions* 
     (...)
     Brief project description.
     (13 EMPTY LINES BEFORE LEVEL 2 HEADER)
+    ## Setup
+    (1 EMPTY LINE: NO CONTENT BETWEEN HEADERS)
     ### Installation
     Step-by-step instructions.
     (5 EMPTY LINES BEFORE LEVEL 3 HEADER)
-    #### Usage
+    ### Usage
     (...)
     </header-separation-medium-file-example>

@@ -3,10 +3,10 @@ name: maintain-devlog
 description: 'Adds the current period''s entry to an existing `DEVLOG.md`: findings, fixes tied to them, other work, leftovers, and captioned screenshots, leaving past entries as written.'
 when_to_use: Trigger on "write this week's devlog", "add a devlog entry", "log the playtest findings", or a period's work ready to record.
 metadata:
-  version: 1.6.3
+  version: 1.6.4
 ---
 
-### Diagrams
+### Mermaid Diagrams
 Use **Mermaid** syntax inside fenced code blocks to render diagrams, graphs, flowcharts, and visual representations. Eg
 ```mermaid
 graph LR
@@ -204,7 +204,7 @@ Not addressed yet: a flyover introduction, suggested by a player
 <!-- TODO screenshot: oil gauge near empty, before the flicker -->
 ```
 #### Charts
-- chart data whose shape reads faster as a picture than as a list, ie a metric across builds or periods, a survey's split, a before-and-after count; draw it in Mermaid per [Diagrams](#diagrams), never as a screenshot of a spreadsheet
+- chart data whose shape reads faster as a picture than as a list, ie a metric across builds or periods, a survey's split, a before-and-after count; draw it in Mermaid per [Mermaid Diagrams](#mermaid-diagrams), never as a screenshot of a spreadsheet
 - pick the form by the data: `xychart-beta` for a measure vs build or period, `pie` for shares of one whole, `flowchart` for a flow a fix changed
 - title it "Y vs X", and caption it like an image, saying what to notice
 - keep the finding in words: the chart shows the evidence, the entry states the conclusion

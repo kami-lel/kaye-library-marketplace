@@ -3,7 +3,7 @@ name: appraise-stock
 description: Scans one or more companies or ticker symbols for new and recent news from outside the stock apps, then reports it per stock with sources.
 when_to_use: Trigger on "what's new with AAPL", "any news on Tesla", "quick check on these stocks", or any ask for recent outside news on named companies or ticker symbols. Not for thorough research, valuation, or buy and sell advice.
 metadata:
-  version: 1.6.3
+  version: 1.6.4
 ---
 
 ## Task Blockage Workaround
@@ -100,9 +100,16 @@ Each code is one letter, unique per day, because English initials repeat (T and 
 - U:Sunday
 # Secretary
 ## Common Report Format
-Any report is delivered as the turn's own reply, never written out and printed or attached as a separate file.
+Close every report with a [Turn Progress Dispatch](#turn-progress-dispatch):
+- Shape: 1~3 lines, each 1~2 symbol prefixes and a short [Title Case](#letter-case-title-case) summary of where the report leaves the user
+- Place: after the report, never inside it
+- Combined Report: a report that is 1 part of a larger report has no dispatch of its own; the larger report closes with 1
+Example, after a finished Good Morning report:
+```md
+🏁 Good Morning Report Delivered
+```
 ### Common Report Info Field
-A **report info field** is a single line that opens with an emoji prefix, followed by the information itself.
+A **report info field** is a single line that opens with an emoji prefix, followed by the information itself. Write 1 field per line, and omit a field that has no information.
 #### Date Time Field
 The **Date Time Field** is one type of report info field: it carries a date per [Date and Time Format](#date-and-time-format).
 ```md
@@ -132,19 +139,19 @@ Per stock, fill `{symbol}` (lowercase) and `{SYMBOL}` (uppercase) in each URL be
 - Yahoo Finance quote: https://finance.yahoo.com/quote/{SYMBOL}/
 - Yahoo Finance financials: https://finance.yahoo.com/quote/{SYMBOL}/financials/
 ### Stock Appraisal Report
-Open with `# 📈 STOCK APPRAISAL [N]`, N the stock count. Per stock:
-- Heading: an h2 of company name, then its ticker in backticks
-- Link: a single [Link Field](#link-field) under the heading, the Yahoo Finance quote page
-- News: every item newest first, each with a [News Summary](#news-summary)
-- Empty: when a stock has no new outside news, write `No new outside news.` under its heading
-Report only outside news; leave out stock-app figures and buy or sell calls.
-#### News Summary
-The **News Summary** is a paraphrase of a news item in one line, per [briefness style](#style-guide-briefness-style); it is never the article's headline.
-### {[Claude:link-preview-display] Lack}
-Report in Markdown per the example below.
-- Heading: each news item's `####` heading is its [News Summary](#news-summary)
+Open with `# 📈 STOCK APPRAISAL [N]`, N the stock count. Report only outside news: no stock-app figures, no buy or sell calls.
+Per stock:
+- Stock Heading: an h2 of company name, then its ticker in backticks
+- Quote Link: 1 [Link Field](#link-field) under the stock heading, to the Yahoo Finance quote page
+- News: every item, newest first
+- No News: when a stock has no new outside news, write `No new outside news.` under its heading
+- Unread Pages: name any page you could not read in 1 line at the end of that stock
+Per news item:
+- News Heading: an h4 holding its [News Summary](#news-summary)
 - Field Format: each report info field follows [Common Report Info Field](#common-report-info-field)
-- Source Field: the bracket text is the outlet, linked to the article
+- Date: per [Date Time Field](#date-time-field)
+- Source: per [Source Field](#source-field), the bracket text the outlet, linked to the article
+Example:
 ```md
 # 📈 STOCK APPRAISAL [2]
 
@@ -166,3 +173,5 @@ Report in Markdown per the example below.
 📅 D 12-01
 📮 [Bloomberg](https://example.com/news/microsoft-cloud-guidance)
 ```
+#### News Summary
+The **News Summary** is a paraphrase of a news item in one line, per [briefness style](#style-guide-briefness-style); it is never the article's headline.

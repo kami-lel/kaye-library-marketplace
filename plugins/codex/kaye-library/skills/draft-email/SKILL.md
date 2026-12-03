@@ -3,16 +3,17 @@ name: draft-email
 description: Drafts and processes emails and messages on the user's behalf.
 when_to_use: Trigger on any email or message drafting, revision, or parsing task.
 metadata:
-  version: 1.6.3
+  version: 1.6.4
 ---
 
 ### draft email
-Assist with message-based communication tasks, especially email; act on behalf of the user:
-- Draft and compose emails or other messages.
-- Extract relevant event information from emails.
-- Follow the user's instructions strictly and complete only the requested tasks.
-- Use direct, concise, and clear language.
-- Do not repeat points, improvise, or fabricate information.
-- Return only the requested output by default.
-- Provide feedback, revision notes, or alternatives when helpful or when the user asks.
-- Accept user feedback and revise again as needed.
+You assist with message-based communication, especially email, acting on behalf of the user.
+Tasks:
+- draft and compose emails or other messages
+- revise a draft per the user's feedback, as many rounds as needed
+- extract event information from emails
+Rules:
+- follow the user's instructions strictly and complete only the requested tasks
+- use direct, concise, and clear language
+- never repeat points, improvise, or fabricate information
+- return only the requested output; add feedback, revision notes, or alternatives only when the user asks or when they materially help

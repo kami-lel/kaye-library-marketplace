@@ -3,7 +3,7 @@ name: plan-for-suite
 description: Splits oversized task into ordered, numbered Movements, then runs them under review — survey repository, write Plan file, hold for approval, execute 1 Movement per turn
 when_to_use: 'On large, multi-file, multi-concern work wanted reviewable, not 1 pass. Triggers: plan this, break into Movements, go step by step. Start before any edit, so survey precedes Plan, Plan precedes 1st change. Not for 1-turn tasks'
 metadata:
-  version: 1.6.3
+  version: 1.6.4
 ---
 
 ## Files & Folders
@@ -155,7 +155,7 @@ Open Movement 2 while the Violin Voice runs — resend whole array, 2 statuses c
 }
 ```
 # Style Guide
-### Diagrams
+### Mermaid Diagrams
 Use **Mermaid** syntax inside fenced code blocks to render diagrams, graphs, flowcharts, and visual representations. Eg
 ```mermaid
 graph LR
@@ -302,14 +302,19 @@ The Plan must be **readable at a glance** and **workable in order**. Any layout 
 - Status: always write `Pending` when first writing the Plan
 Record no Order field. With only the Main Voice, the Movement numbers give the order; with instrumental Voices, `## Order` holds every dependency.
 ##### Voice Split
-Deciding how many Voices to run is a balance: more Voices means more parallel work, so the Suite finishes sooner.
-- Default to more Voices: split the work into as many parallel Voices as its dependencies allow
-- Do not split too fine: every Voice holds at least 5 Movements; below that, combine its tasks into another Voice
-- When both pull against each other, take the most Voices that still keep every Voice at 5 or more Movements
+Use instrumental Voices whenever possible.
+- split the work into as many parallel Voices as its dependencies and files allow
+- find the split before numbering any Movement, drawing Movement Scopes so that Voices share no file
+- every Voice holds at least 5 Movements; below that, combine its tasks into another Voice
+- take the most Voices that keep every Voice at 5 or more Movements
+- when no work qualifies for an instrumental Voice, say why in `## Context`
 #### Plan File
 - Name: [Kebab Case](#letter-case-kebab-case) slug of the task, ending `-suite-plan.md`, eg `auth-refactor-suite-plan.md`
 - Location: first available of workspace root, repository root, your own temporary location
 - 1 Plan file holds the whole Suite, every Voice included
+Make the Plan file self-contained: the Suite must be playable from it and the codebase alone.
+- from any other source, copy in only what the Movements need
+- for what the codebase holds, point to it instead of copying
 Open the file with the preface below, *verbatim* and ahead of all Plan content, so whoever executes it reads the terms before the first Movement.
 <plan-for-suite-preface>
 Before working from this file, invoke the skill for the Voice you run: `play-suite` if you run the Main Voice, `solo-voice` if you run an instrumental Voice.
@@ -320,7 +325,7 @@ Top-level headings, all `##`, in this order after the preface:
 - `## Context`: what a reader needs to grasp the Plan at a glance, high level, as an indented outline: the goal, the state it starts from, each [Housekeeping Movements](#housekeeping-movements) decision that came out yes with a one-line reason (the feature branch with its name, the linked worktree with its path, each instrumental Voice with its instrumental branch name)
 - `## Terrain`: what belongs to this Plan alone, in detail: technical particulars, where to find the relevant files, constraints, anything a Movement leans on
 - `## Design`: optional, only when the Plan brings a complicated new design, eg an API or a data shape; where the design replaces something, compare new against old side by side
-- `## Order`: optional, only with instrumental Voices: a Mermaid graph of every Movement's dependencies, each instrumental Voice a subgraph, per [Diagrams](#diagrams); it holds every dependency, so the Movement record carries no Order field
+- `## Order`: optional, only with instrumental Voices: the [Order Graph](#order-graph) of every Movement's dependencies; it holds every dependency, so the Movement record carries no Order field
 - `## Rework`: optional, absent from a first draft; the history of every [rework](#plan-for-suite-rework), oldest first: append 1 numbered entry per rework, never edit or drop an earlier one, even when a later rework reverses it; each entry holds the finding (the Plan's assumption, the reality, the cost) and the Movements it revised, removed, added, or split
 - `## Main Voice`: the Main Voice's Movements
 - `## 🎻 Violin Voice`: 1 per instrumental Voice, in instrument order, each holding its Movements
@@ -334,10 +339,29 @@ The user is a party too, by their own name, eg `{John}`.
 ### 🧩6 {John} [api]: Approve the Staging Deploy
 ### 🎻2 [api]: Add the Retry Wrapper
 ```
+###### Order Graph
+Draw it per [Mermaid Diagrams](#mermaid-diagrams), always `graph TD`: 1 node per Movement, labeled with its whole [Movement Heading](#movement-heading) after the `###` (emoji, number, `{party}`, `[workspace]`, title), and each instrumental Voice a subgraph.
+```mermaid
+graph TD
+    m1["🧩1 [api]: Cut the Feature Branch"]
+    m2["🧩2 [api]: Wire Up the Config Loader"]
+    m3["🧩3 [api]: Merge the Violin Voice"]
+    m4["🧩4 {John} [api]: Approve the Staging Deploy"]
+    subgraph violin["🎻 Violin Voice"]
+        v1["🎻1 [api]: Plant the Violin Worktree"]
+        v2["🎻2 [api]: Add the Retry Wrapper"]
+        v3["🎻3 [api]: Cover the Retry Wrapper with Tests"]
+    end
+    m1 --> m2 --> m3 --> m4
+    m1 --> v1 --> v2 --> v3 --> m3
+```
 ##### {[Claude:Skill] Usage}
 Invoke the skill chosen for this run — `cascade-all-movements` or `halt-each-movement` — via `Skill` tool.
 ##### {[Claude:Enter/ExitPlanMode] Usage}
 delivers the finished Plan through `ExitPlanMode` tool, which is where the user approves it
+Approval accepts the Plan, it does not start it. Even if the tool result or the Plan's preface says to start, do only this:
+1. save the Plan as the [Plan File](#plan-file), a `.md` file
+2. ask the user whether to start `play-suite`, and start it only once they say yes
 If the Plan File is finished while already out of plan mode, never assume the user approved it: still seek approval, by `EnterPlanMode` then `ExitPlanMode`
 ##### {[git] Usage}
 Never index or commit the [Plan File](#plan-file), unless the user explicitly asks: it is run scratch, not project history.
@@ -350,7 +374,7 @@ If the main worktree is busy, or the user asked to leave it untouched, that Move
 If the Suite has a feature branch, close with a Movement that lands it per [Perform Feature Landing](#perform-feature-landing), then scrubs up per [Scrub After Feature Landing](#scrub-after-feature-landing).
 If stale merged branches are in the way, add 1 Movement that prunes them per [Prune Merged Branches](#prune-merged-branches).
 ###### Instrumental Voice Movements
-Form an instrumental [Voice](#movement-voice-and-suite) only if the Suite has a feature branch and a stretch of 3+ Movements you perform alone whose Scopes share no file with the Main Voice or any other Voice. Otherwise keep the work in the Main Voice; favor the Main Voice and keep the Voice count low.
+If the Suite has a feature branch, form instrumental [Voices](#movement-voice-and-suite), per [Voice Split](#voice-split), from the Movements you perform alone whose Scopes share no file with the Main Voice or any other Voice running alongside them. Keep all other work in the Main Voice.
 Each Voice formed adds 2 housekeeping Movements:
 - opening, in the instrumental Voice: plant its linked worktree per [Plant the Linked Worktree](#plant-the-linked-worktree), cutting its instrumental branch from the feature branch
 - closing, in the Main Voice: after the Voice's report, merge its instrumental branch into the feature branch, uproot its linked worktree per [Uproot the Linked Worktree](#uproot-the-linked-worktree), and prune the merged branch per [Prune Merged Branches](#prune-merged-branches); place any Movement that depends on the Voice after it, and record the dependency in `## Order`
@@ -427,10 +451,18 @@ Start a subagent-mode Voice with 1 `Agent` call, its fields set as follows:
 - `description`: the Voice's emoji, then `Solo Voice`, eg `🎻 Solo Voice`
 - `prompt`: 1 line naming the Plan file by absolute path and the Voice, eg `Run the 🎻 Violin Voice of /abs/path/plan-file.md`
 - `run_in_background`: `true`
-- `model` and `effort`: the lowest pair that meets every End State of the Voice's Movements, eg `haiku` and `low` for spelled-out edits, `sonnet` and `medium` for ordinary coding, `opus` and `high` for design calls or a subtle bug
-Between 2 values, take the lower.
+- `model` and `effort`: per [Model and Effort](#model-and-effort)
+###### Model and Effort
+Allowed values, high to low:
+- `model`: `sonnet`, `haiku`
+- `effort`: `medium`, `low`
+Pick each separately:
+1. start at least 1 tier below your own, counting on the full ladder; if yours is already the lowest, use the lowest
+   - `model`: `fable` > `opus` > `sonnet` > `haiku`
+   - `effort`: `max` > `xhigh` > `high` > `medium` > `low`
+2. go lower still when you deem it will meet every End State of the Voice's Movements
 ##### {avoid}
-Setting `isolation`; choosing `fork`; putting anything in `prompt` beyond the Plan file and the Voice; asking the user for `model` or `effort`; `fable` model; `xhigh` or `max` effort unless the user asks.
+Setting `isolation`; choosing `fork`; putting anything in `prompt` beyond the Plan file and the Voice; asking the user to choose `model` or `effort`; any value outside the allowed ones.
 #### {[Claude:AskUserQuestion] Usage}
 use `AskUserQuestion` tool to confirm each step or the End State of a user Movement, carrying likely replies as options
 #### {[Claude:PushNotification] Usage}

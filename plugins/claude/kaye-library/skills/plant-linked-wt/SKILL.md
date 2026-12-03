@@ -3,7 +3,7 @@ name: plant-linked-wt
 description: Creates a task's linked worktree as `REPO-WT-BRANCH` in the repository's `WS-` workspace folder, on the task's branch of any kind, creating the branch if missing.
 when_to_use: Trigger on starting a task on its own branch, a feature branch or an instrumental branch alike, even when the user does not ask for a worktree; also "new worktree for this feature", "work in a linked worktree", "don't touch main", `git worktree add`. Not for removing a worktree.
 metadata:
-  version: 1.6.3
+  version: 1.6.4
 ---
 
 ## Tend Linked Worktree

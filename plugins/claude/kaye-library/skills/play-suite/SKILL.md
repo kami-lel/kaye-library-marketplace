@@ -3,7 +3,7 @@ name: play-suite
 description: Plays approved Plan file's Main Voice, 1 Movement per turn — Movement In, work, present with link back, Movement Out. Plan file doubles as saved state, so pause and resume carry across sessions
 when_to_use: On Plan file preface; on instruction to begin, continue, pause, or resume; on any *continue* shorthand. Not for drafting Plans (`plan-for-suite`), reworking them (`rework-plan-for-suite`), or running an instrumental Voice (`solo-voice`)
 metadata:
-  version: 1.6.3
+  version: 1.6.4
 ---
 
 ## Movement, Voice, and Suite
@@ -216,10 +216,18 @@ Start a subagent-mode Voice with 1 `Agent` call, its fields set as follows:
 - `description`: the Voice's emoji, then `Solo Voice`, eg `🎻 Solo Voice`
 - `prompt`: 1 line naming the Plan file by absolute path and the Voice, eg `Run the 🎻 Violin Voice of /abs/path/plan-file.md`
 - `run_in_background`: `true`
-- `model` and `effort`: the lowest pair that meets every End State of the Voice's Movements, eg `haiku` and `low` for spelled-out edits, `sonnet` and `medium` for ordinary coding, `opus` and `high` for design calls or a subtle bug
-Between 2 values, take the lower.
+- `model` and `effort`: per [Model and Effort](#model-and-effort)
+###### Model and Effort
+Allowed values, high to low:
+- `model`: `sonnet`, `haiku`
+- `effort`: `medium`, `low`
+Pick each separately:
+1. start at least 1 tier below your own, counting on the full ladder; if yours is already the lowest, use the lowest
+   - `model`: `fable` > `opus` > `sonnet` > `haiku`
+   - `effort`: `max` > `xhigh` > `high` > `medium` > `low`
+2. go lower still when you deem it will meet every End State of the Voice's Movements
 ##### {avoid}
-Setting `isolation`; choosing `fork`; putting anything in `prompt` beyond the Plan file and the Voice; asking the user for `model` or `effort`; `fable` model; `xhigh` or `max` effort unless the user asks.
+Setting `isolation`; choosing `fork`; putting anything in `prompt` beyond the Plan file and the Voice; asking the user to choose `model` or `effort`; any value outside the allowed ones.
 #### {[Claude:AskUserQuestion] Usage}
 use `AskUserQuestion` tool to confirm each step or the End State of a user Movement, carrying likely replies as options
 #### {[Claude:PushNotification] Usage}

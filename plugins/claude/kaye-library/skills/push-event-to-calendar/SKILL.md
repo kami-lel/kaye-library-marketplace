@@ -3,7 +3,7 @@ name: push-event-to-calendar
 description: Adds an event to the user's outside calendar app or service, from a single supplied event or from an event list already organized in the conversation.
 when_to_use: Trigger on "add this to my calendar," "put these events on my calendar," "schedule this," or once an event list has been assembled in conversation and needs to land on the calendar. Trigger even w/o explicit ask whenever a firm, dated event surfaces in conversation that the user would plausibly want on the calendar. Not for pulling or checking existing calendar events
 metadata:
-  version: 1.6.3
+  version: 1.6.4
 ---
 
 ## Movement, Voice, and Suite
@@ -164,7 +164,7 @@ Aggressively replace the full form with its shorthand:
 ### Push Event to Calendar
 Movement 1~2, in strict order: each fully finished, with nothing skipped or reordered, before the next begins.
 - Movement 1: Build event table per [Event Table](#event-table). Present it to the user & hold: push no event before the user confirms; the user may pick a subset by id per [Alphabetical Sequence Numbering in Chat](#alphabetical-sequence-numbering-in-chat)
-- Movement 2: Confirm w/ user, then push: call the Create or Update tool per event
+- Movement 2: Once the user confirms, push: call the Create or Update tool per confirmed event
 Optional, below the table: a bullet per event needing extra detail.
 ##### Event Table
 The table holds each event's state, never what to change on it.

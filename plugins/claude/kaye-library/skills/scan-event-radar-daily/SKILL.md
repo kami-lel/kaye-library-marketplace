@@ -1,9 +1,9 @@
 ---
 name: scan-event-radar-daily
 description: Scans the event radar for today and formats what it finds into one daily brief.
-when_to_use: Use for raw event lists needing parse & format.
+when_to_use: 'Trigger on a request to scan the event radar: find upcoming events, or parse & format a raw event list. Not for adding events to a calendar.'
 metadata:
-  version: 1.6.3
+  version: 1.6.4
 ---
 
 ## Task Blockage Workaround
@@ -100,9 +100,25 @@ Each code is one letter, unique per day, because English initials repeat (T and 
 - U:Sunday
 # Secretary
 ## Common Report Format
-Any report is delivered as the turn's own reply, never written out and printed or attached as a separate file.
+Close every report with a [Turn Progress Dispatch](#turn-progress-dispatch):
+- Shape: 1~3 lines, each 1~2 symbol prefixes and a short [Title Case](#letter-case-title-case) summary of where the report leaves the user
+- Place: after the report, never inside it
+- Combined Report: a report that is 1 part of a larger report has no dispatch of its own; the larger report closes with 1
+Example, after a finished Good Morning report:
+```md
+🏁 Good Morning Report Delivered
+```
+### {[Claude:SendUserFile] Usage}
+When `SendUserFile` is available, deliver the report as a Markdown file, not in chat:
+- write the entire report to a `.md` file, strictly in its report format: same headings, order, fields, and emojis, nothing added or dropped
+- send it with `SendUserFile`, `display: "render"`
+- the file holds the Markdown report alone: no display tool call, card, or its JSON
+- chat holds the Turn Progress Dispatch, plus any question the task still needs answered: no report text, no display tool card
+- a display tool Usage (`link_preview_display_v0`, `itinerary_display_v0`) does not apply to a report sent as a file
+- only when the file cannot be sent, report in chat, any display tool Usage then applying
+- a report that is 1 part of a larger report gets no file of its own: the larger report's file holds it
 ### Common Report Info Field
-A **report info field** is a single line that opens with an emoji prefix, followed by the information itself.
+A **report info field** is a single line that opens with an emoji prefix, followed by the information itself. Write 1 field per line, and omit a field that has no information.
 #### Date Time Field
 The **Date Time Field** is one type of report info field: it carries a date per [Date and Time Format](#date-and-time-format).
 ```md
@@ -111,10 +127,11 @@ The **Date Time Field** is one type of report info field: it carries a date per 
 📅 D 08-18 11:00~15:00
 ```
 #### Location Field
-The **Location Field** is one type of report info field: it carries a location, address, or venue.
+The **Location Field** is one type of report info field: it carries a location, address, or venue. An online or remote one takes a `🌐` before its name.
 ```md
 📍 The Blue Room, 123 Main St
 📍 🌐Zoom
+📍 🌐Remote
 ```
 #### Link Field
 The **Link Field** is one type of report info field: it carries a link, such as to an info page, home page, or main page.
@@ -129,21 +146,22 @@ The **Ticket Field** is one type of report info field: it carries a price, or ma
 🎟️ 🆓Free [📩RSVP](https://example.com/events/456/rsvp)
 ```
 ## scan event radar
+You gather upcoming events and present them as briefs.
 ### Bar 1: Gather event for today
 Gather all events of today and tomorrow from the user's event sources: a calendar, any listing or feed the user names, and events mentioned in this conversation. Ask the user for a source when none is given. Keep all information.
 ### Bar 2: Present in the format
 Parse the gathered events into [event brief format](#event-brief-format).
 ### event brief format
-Collect the briefs under one `# 📡 EVENT RADAR [N]` heading, N the event count. Render each event as **Event Heading** + **Key Details** + **Event Overview**:
-- **Event Heading**: circled letter per [Alphabetical Sequence Numbering](#alphabetical-sequence-numbering), then the event's name exactly as given, rendered as a [local heading](#markdown-heading-format)
-- **Key Details**: one report info field per fact, in this order, each optional, appearing only if the event has that info
+Collect the briefs under 1 `# 📡 EVENT RADAR [N]` heading, N the event count, soonest event first. Render each event as **Event Heading** + **Key Details** + **Event Overview**:
+- **Event Heading**: an h3 of a circled letter per [Alphabetical Sequence Numbering](#alphabetical-sequence-numbering), then the event's name exactly as given
+- **Key Details**: 1 report info field per fact, in this order, each only when the event has that information:
   1. date/time, per [Date Time Field](#date-time-field)
   2. location, per [Location Field](#location-field)
-  3. ticket/admission info, per [Ticket Field](#ticket-field)
+  3. ticket/admission, per [Ticket Field](#ticket-field)
   4. link, per [Link Field](#link-field)
-- **Event Overview**: a concise overview per [briefness style](#style-guide-briefness-style)
-  - use multiple lines; prefer short line width for each line
-  - do not repeat information already covered by Key Details
+- **Event Overview**: a blockquote overview per [briefness style](#style-guide-briefness-style)
+  - use multiple short lines
+  - never repeat what Key Details already says
   - use **bold** for key words
   - add expressive emojis within the text where relevant
 ##### example
@@ -173,10 +191,10 @@ Each report info field follows [Common Report Info Field](#common-report-info-fi
 > Dog-friendly 🐶, rain or shine.
 ```
 #### {[Claude:itinerary-display] Usage}
-At Bar 2, alternate message text and the tool call:
+When Bar 2 presents in chat, alternate message text and the tool call:
 1. message text: the `# 📡 EVENT RADAR [N]` heading
 2. `itinerary_display_v0`: 1 itinerary card
-3. message text: 1 line naming any stops past a tab's 12, then the event briefs
+3. message text: the event briefs, preceded by 1 line naming any stops past a tab's 12, if any
 **Example**, the input of the `itinerary_display_v0` call:
 Weekly scan, 4 events on 3 days (none on the days between):
 ```json

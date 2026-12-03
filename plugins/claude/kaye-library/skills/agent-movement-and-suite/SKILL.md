@@ -3,7 +3,7 @@ name: agent-movement-and-suite
 description: Defines the **Suite**, its **Voices**, and their **Movement** divisions — a multi-round workflow, its parallel lines, and the reviewable units it's broken into
 when_to_use: When a task is broken into Movements, or a Suite or Movement is announced, numbered, or presented — including "break this up", "step by step", "next step"
 metadata:
-  version: 1.6.3
+  version: 1.6.4
 ---
 
 ## Movement, Voice, and Suite
